@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sygnalix — AI Receptionist 24/7</title>
+  <meta name="description" content="Sygnalix AI Receptionist — Never miss a call again. Select your country to get started.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1A73E8;
+      --primary-dark: #0D5ECA;
+      --primary-light: #E8F0FD;
+      --accent: #9400D3;
+      --accent-dark: #7200A3;
+      --text: #1A1A2E;
+      --text-muted: #6B7280;
+      --bg: #FFFFFF;
+      --bg-soft: #F8F9FA;
+      --bg-dark: #0F0F1A;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.14);
+      --shadow-xl: 0 20px 60px rgba(0,0,0,0.18);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 32px;
+      --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+      --font-display: 'Barlow', 'Helvetica Neue', sans-serif;
+      --max-w: 1200px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700;
+      font-size: 0.95rem; cursor: pointer; border: 2px solid transparent;
+      transition: all var(--transition); white-space: nowrap; font-family: var(--font-body);
+    }
+    .btn-primary { background: var(--accent); color: white; box-shadow: 0 4px 20px rgba(148,0,211,0.35); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(148,0,211,0.45); }
+    .btn-secondary { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-secondary:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+    .btn-lg { padding: 18px 36px; font-size: 1.05rem; border-radius: var(--radius-lg); }
+
+    /* BADGE */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      background: var(--primary-light); color: var(--primary); border-radius: 100px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky; top: 0; z-index: 99;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); transition: box-shadow var(--transition);
+    }
+    .site-header.scrolled { box-shadow: var(--shadow-md); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 24px;
+    }
+    .site-logo img { height: 40px; width: auto; }
+    .nav-menu { display: flex; align-items: center; gap: 32px; }
+    .nav-menu a {
+      font-weight: 600; font-size: 0.9rem; color: var(--text-muted);
+      transition: color var(--transition); position: relative;
+    }
+    .nav-menu a:hover { color: var(--primary); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* HERO */
+    .hero {
+      position: relative; padding: 100px 0 80px; overflow: hidden;
+      background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 50%, #f5f0ff 100%);
+    }
+    .hero::before {
+      content: ''; position: absolute; width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(26,115,232,0.08) 0%, transparent 70%);
+      top: -200px; right: -100px; pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(148,0,211,0.06) 0%, transparent 70%);
+      bottom: -100px; left: -100px; pointer-events: none;
+    }
+    .hero .container {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px; position: relative; z-index: 1;
+    }
+    .hero h1 { margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: var(--primary); }
+    .hero-sub { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 36px; max-width: 480px; }
+    .hero-cta-group { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .hero-cta-main { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-trust { display: flex; align-items: center; gap: 20px; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .trust-item svg { color: var(--success); flex-shrink: 0; }
+
+    /* PHONE MOCKUP */
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+    .phone-mockup {
+      width: 280px; height: 540px; background: #1a1a2e; border-radius: 40px;
+      padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.25), 0 0 0 2px rgba(255,255,255,0.1);
+      position: relative; z-index: 2;
+    }
+    .phone-screen { width: 100%; height: 100%; background: #0f0f1a; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+    .phone-status { display: flex; justify-content: space-between; padding: 12px 16px 8px; font-size: 0.7rem; color: rgba(255,255,255,0.6); }
+    .phone-call-ui { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; }
+    .ai-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center; font-size: 2rem; position: relative;
+    }
+    .ai-avatar::after {
+      content: ''; position: absolute; inset: -6px; border-radius: 50%;
+      border: 2px solid rgba(26,115,232,0.4); animation: pulse-ring 2s infinite;
+    }
+    @keyframes pulse-ring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+    .call-name { color: white; font-weight: 700; font-size: 1.1rem; }
+    .call-status { color: var(--success); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; }
+    .wave-bars { display: flex; align-items: center; gap: 4px; height: 32px; }
+    .wave-bar { width: 4px; background: var(--primary); border-radius: 2px; animation: wave 1.2s ease-in-out infinite; }
+    .wave-bar:nth-child(1){animation-delay:0s}.wave-bar:nth-child(2){animation-delay:0.1s}
+    .wave-bar:nth-child(3){animation-delay:0.2s}.wave-bar:nth-child(4){animation-delay:0.3s}
+    .wave-bar:nth-child(5){animation-delay:0.2s}.wave-bar:nth-child(6){animation-delay:0.1s}
+    .wave-bar:nth-child(7){animation-delay:0s}
+    @keyframes wave { 0%,100%{height:6px} 50%{height:28px} }
+    .call-timer { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-family: monospace; }
+    .call-actions { display: flex; gap: 20px; justify-content: center; padding: 24px; }
+    .call-btn { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .call-btn-end { background: #EF4444; }
+    .call-btn-mute { background: rgba(255,255,255,0.1); }
+    .floating-card {
+      position: absolute; background: white; border-radius: var(--radius-md);
+      padding: 12px 16px; box-shadow: var(--shadow-lg); font-size: 0.8rem;
+      font-weight: 700; display: flex; align-items: center; gap: 8px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .card-1 { top: 60px; right: -40px; animation-delay: 0s; }
+    .card-2 { bottom: 80px; left: -50px; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    /* COUNTRY SELECTOR */
+    .country-section { padding: 96px 0; background: var(--bg-soft); }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+    .section-header h2 { margin-bottom: 16px; }
+    .section-header p { color: var(--text-muted); font-size: 1.05rem; }
+    .country-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; max-width: 900px; margin: 0 auto;
+    }
+    .country-card {
+      background: white; border: 2px solid var(--border); border-radius: var(--radius-lg);
+      padding: 48px 32px; text-align: center; cursor: pointer;
+      transition: all var(--transition); text-decoration: none; display: block; color: var(--text);
+    }
+    .country-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+    .country-flag { font-size: 4.5rem; margin-bottom: 20px; display: block; }
+    .country-card h3 { margin-bottom: 10px; font-size: 1.3rem; }
+    .country-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+    .country-tag {
+      display: inline-block; padding: 6px 16px; background: var(--primary-light);
+      color: var(--primary); border-radius: 100px; font-size: 0.8rem; font-weight: 700;
+    }
+    .country-card:hover .country-tag { background: var(--primary); color: white; }
+
+    /* STATS STRIP */
+    .stats-strip { padding: 72px 0; background: white; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-xl); }
+    .stat-card { background: white; padding: 48px 32px; text-align: center; }
+    .stat-card:nth-child(even) { background: var(--bg-soft); }
+    .stat-value {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label { font-weight: 700; font-size: 0.9rem; color: var(--text-muted); max-width: 140px; margin: 0 auto; }
+
+    /* HOW IT WORKS MINI */
+    .how-section { padding: 96px 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 52px; }
+    .step-card { text-align: center; padding: 40px 24px; background: white; border: 2px solid var(--border); border-radius: var(--radius-lg); transition: all var(--transition); }
+    .step-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--primary-light);
+      color: var(--primary); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 900;
+      margin: 0 auto 20px;
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .step-title { font-family: var(--font-display); font-weight: 800; font-size: 1rem; margin-bottom: 10px; }
+    .step-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* BOTTOM CTA */
+    .bottom-cta {
+      padding: 120px 0; text-align: center;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0a1a2e 100%);
+      position: relative; overflow: hidden;
+    }
+    .bottom-cta::before {
+      content: ''; position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(148,0,211,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+    }
+    .bottom-cta .container { position: relative; z-index: 1; }
+    .bottom-cta h2 { color: white; margin-bottom: 16px; font-size: clamp(2rem, 4vw, 3rem); }
+    .bottom-cta p { color: rgba(255,255,255,0.65); margin-bottom: 40px; font-size: 1.1rem; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); color: white;
+      border: 2px solid rgba(255,255,255,0.3); backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+
+    /* FOOTER */
+    .site-footer { background: #0a0a12; color: rgba(255,255,255,0.6); padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand img { height: 36px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { color: white; font-weight: 700; font-size: 0.85rem; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+    .footer-col ul a { font-size: 0.88rem; transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--primary); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
+    .footer-switcher { display: flex; gap: 8px; }
+    .footer-switcher a { padding: 4px 12px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.15); font-size: 0.78rem; font-weight: 600; transition: all var(--transition); color: rgba(255,255,255,0.6); }
+    .footer-switcher a:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* FADE ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2){transition-delay:0.1s}
+    .fade-up:nth-child(3){transition-delay:0.2s}
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 768px) {
+      .hero .container { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero { padding: 60px 0; }
+      .hero-cta-main { flex-direction: column; width: 100%; }
+      .hero-cta-main .btn { width: 100%; }
+      .country-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .nav-menu { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero-trust { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+    .nav-open .nav-menu {
+      display: flex; flex-direction: column; position: fixed; inset: 0;
+      background: white; z-index: 200; align-items: center; justify-content: center; gap: 32px; font-size: 1.4rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="site-logo">
+        <!-- ЗАМІНИ src на реальний URL логотипу після завантаження -->
+        <img src="https://via.placeholder.com/160x40/1A73E8/FFFFFF?text=SYGNALIX" alt="Sygnalix" width="160" height="40">
+      </a>
+      <nav class="nav-menu">
+        <a href="#how-it-works">How it works</a>
+        <a href="#select-country">Select Region</a>
+        <a href="#stats">Results</a>
+      </nav>
+      <div>
+        <a href="#select-country" class="btn btn-primary" style="padding:10px 20px;font-size:0.85rem;">Get Free Demo</a>
+      </div>
+      <button class="hamburger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge">🤖 AI Receptionist — Available 24/7/365</div>
+      <h1>Never Miss a Call Again.<br><em>AI Receptionist</em><br>for Your Business.</h1>
+      <p class="hero-sub">
+        Your AI receptionist answers every call in under 1 second, books appointments, qualifies leads
+        and routes calls — around the clock. <strong>Pay once. No monthly fees. Ever.</strong>
+      </p>
+      <div class="hero-cta-group">
+        <div class="hero-cta-main">
+          <a href="#select-country" class="btn btn-primary btn-lg">🌍 Select Your Country</a>
+          <a href="tel:+10000000000" class="btn btn-secondary btn-lg">🔊 Call AI Demo</a>
+        </div>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          No monthly fees
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Free demo included
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Live in 48 hours
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>📶 ●●●</span></div>
+          <div class="phone-call-ui">
+            <div class="ai-avatar">🤖</div>
+            <div class="call-name">Sygnalix AI</div>
+            <div class="call-status">● ACTIVE CALL</div>
+            <div class="wave-bars">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <div class="call-timer" id="call-timer">00:00</div>
+          </div>
+          <div class="call-actions">
+            <div class="call-btn call-btn-mute">🔇</div>
+            <div class="call-btn call-btn-end">📵</div>
+            <div class="call-btn call-btn-mute">🔊</div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card card-1">⚡ Response in &lt;1s</div>
+      <div class="floating-card card-2"><span style="color:#10B981">✅</span> Appointment booked!</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== COUNTRY SELECTOR ========== -->
+<section class="country-section" id="select-country">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">🌍 Select your region</div>
+      <h2>Choose Your Country to Get Started</h2>
+      <p>Our AI Receptionist is fully localized and compliant for each market. Click your country below.</p>
+    </div>
+    <div class="country-grid">
+      <a href="/pl" class="country-card fade-up">
+        <span class="country-flag">🇵🇱</span>
+        <h3>Polska</h3>
+        <p>Obsługa klientów 24/7 w języku polskim. AI recepcjonista dla polskich firm. Bez abonamentów.</p>
+        <div class="country-tag">Dostępne → Wejdź</div>
+      </a>
+      <a href="/us" class="country-card fade-up">
+        <span class="country-flag">🇺🇸</span>
+        <h3>United States</h3>
+        <p>24/7 AI receptionist for American businesses. TCPA compliant. One-time setup fee.</p>
+        <div class="country-tag">Available → Enter</div>
+      </a>
+      <a href="/uk" class="country-card fade-up">
+        <span class="country-flag">🇬🇧</span>
+        <h3>United Kingdom</h3>
+        <p>AI receptionist for UK businesses. GDPR compliant. Never miss a client call again.</p>
+        <div class="country-tag">Available → Enter</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== STATS STRIP ========== -->
+<section class="stats-strip" id="stats">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">📊 By the numbers</div>
+      <h2>Results Our Clients See</h2>
+    </div>
+    <div class="stats-grid" style="margin-top:52px;">
+      <div class="stat-card fade-up">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Missed calls after installation</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-value">40%</div>
+        <div class="stat-label">Average increase in lead conversion</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">365-day availability — holidays included</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-value">&lt;1s</div>
+        <div class="stat-label">Call answer time — every time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">🗺️ Our process</div>
+      <h2>How It Works in 3 Steps</h2>
+      <p>From first contact to live AI receptionist — fast, simple, risk free.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">1</div>
+        <div class="step-icon">📞</div>
+        <div class="step-title">Free Evaluation</div>
+        <div class="step-desc">We listen to your needs and build a custom AI bot for your business — completely free, zero obligation.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">2</div>
+        <div class="step-icon">🤖</div>
+        <div class="step-title">Test Your AI</div>
+        <div class="step-desc">Call your own AI receptionist for free. Test it, approve it, ask it anything. No surprises.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">3</div>
+        <div class="step-icon">🎉</div>
+        <div class="step-title">Go Live!</div>
+        <div class="step-desc">Happy? Pay once and your AI receptionist goes live immediately. No subscriptions. Ever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== BOTTOM CTA ========== -->
+<section class="bottom-cta">
+  <div class="container">
+    <h2>Ready to <span style="color:#9400D3">automate</span> your calls?</h2>
+    <p>Select your country and get a free AI receptionist demo built for your business.</p>
+    <div class="cta-btns">
+      <a href="#select-country" class="btn btn-primary btn-lg">🌍 Select Your Country</a>
+      <a href="tel:+10000000000" class="btn btn-ghost btn-lg">📞 Call AI Demo Now</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://via.placeholder.com/160x36/FFFFFF/FFFFFF?text=SYGNALIX" alt="Sygnalix">
+        <p>Sygnalix — AI Receptionist solutions for modern businesses in Poland, USA and UK. Never miss a call again.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="/pl">🇵🇱 Polska</a></li>
+          <li><a href="/us">🇺🇸 United States</a></li>
+          <li><a href="/uk">🇬🇧 United Kingdom</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="#select-country">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Sygnalix. All rights reserved.</span>
+      <div class="footer-switcher">
+        <a href="/pl">🇵🇱 PL</a>
+        <a href="/us">🇺🇸 US</a>
+        <a href="/uk">🇬🇧 UK</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Sticky header shadow
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+  // Call timer animation
+  let secs = 0;
+  setInterval(() => {
+    secs++;
+    const m = String(Math.floor(secs/60)).padStart(2,'0');
+    const s = String(secs%60).padStart(2,'0');
+    const el = document.getElementById('call-timer');
+    if(el) el.textContent = m+':'+s;
+  }, 1000);
+
+  // Scroll fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-menu a').forEach(a => {
+    a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  });
+</script>
+</body>
+</html>
